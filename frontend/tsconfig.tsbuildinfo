@@ -1,0 +1,1 @@
+{"root":["./src/app.tsx","./src/api.ts","./src/main.tsx","./src/types.ts","./src/components/costtable.tsx","./src/components/regioneditor.tsx","./src/components/regionlist.tsx","./src/lib/image.ts","./src/lib/surfaces.ts"],"version":"5.9.3"}

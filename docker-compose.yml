@@ -1,0 +1,48 @@
+services:
+
+  # ── MongoDB ────────────────────────────────────────────────────────────────
+  mongo:
+    image: mongo:7
+    restart: unless-stopped
+    environment:
+      MONGO_INITDB_DATABASE: renovation
+    volumes:
+      - mongo_data:/data/db
+    # Not exposed to host in production — app connects via internal network
+
+  # ── App (backend + frontend) ───────────────────────────────────────────────
+  app:
+    build: .
+    image: renovation-app
+    restart: unless-stopped
+    depends_on:
+      - mongo
+    env_file:
+      - backend/.env
+    environment:
+      MONGODB_URI: mongodb://mongo:27017
+      MONGODB_DB: renovation
+    volumes:
+      - ./credentials/gcp-credentials.json:/run/secrets/gcp-credentials.json:ro
+      - uploads:/app/uploads
+      - projects:/app/data/projects
+    expose:
+      - "3000"
+
+  # ── Nginx (reverse proxy + SSL termination) ────────────────────────────────
+  nginx:
+    image: nginx:alpine
+    restart: unless-stopped
+    depends_on:
+      - app
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./nginx/nginx.conf:/etc/nginx/conf.d/default.conf:ro
+      - ./nginx/certs:/etc/nginx/certs:ro   # place your SSL certs here
+
+volumes:
+  mongo_data:
+  uploads:
+  projects:

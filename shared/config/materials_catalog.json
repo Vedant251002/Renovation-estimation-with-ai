@@ -1,0 +1,81 @@
+{
+  "version": 1,
+  "currency": "INR",
+  "units": { "area": "sqft", "length": "ft" },
+  "materials": [
+    {
+      "id": "paint_texture",
+      "name": "Texture Paint",
+      "category": "paint",
+      "appliesTo": ["wall", "parapet", "pillar"],
+      "measure": "area",
+      "coverageSqftPerUnit": 40,
+      "unitLabel": "litre",
+      "coats": 2,
+      "wastagePct": 10,
+      "materialRatePerUnit": 320,
+      "laborRatePerSqft": 18
+    },
+    {
+      "id": "paint_emulsion",
+      "name": "Exterior Emulsion Paint",
+      "category": "paint",
+      "appliesTo": ["wall", "parapet", "pillar"],
+      "measure": "area",
+      "coverageSqftPerUnit": 120,
+      "unitLabel": "litre",
+      "coats": 2,
+      "wastagePct": 8,
+      "materialRatePerUnit": 280,
+      "laborRatePerSqft": 12
+    },
+    {
+      "id": "stone_cladding",
+      "name": "Natural Stone Cladding",
+      "category": "cladding",
+      "appliesTo": ["wall", "pillar"],
+      "measure": "area",
+      "coverageSqftPerUnit": 1,
+      "unitLabel": "sqft",
+      "coats": 1,
+      "wastagePct": 12,
+      "materialRatePerUnit": 95,
+      "laborRatePerSqft": 45
+    },
+    {
+      "id": "wall_tile",
+      "name": "Exterior Wall Tile",
+      "category": "tile",
+      "appliesTo": ["wall", "balcony"],
+      "measure": "area",
+      "tileSizeSqft": 2.0,
+      "unitLabel": "tile",
+      "coats": 1,
+      "wastagePct": 12,
+      "materialRatePerUnit": 85,
+      "laborRatePerSqft": 35
+    },
+    {
+      "id": "glass_railing",
+      "name": "Glass Railing",
+      "category": "railing",
+      "appliesTo": ["balcony", "roof_edge"],
+      "measure": "length",
+      "unitLabel": "ft",
+      "wastagePct": 5,
+      "materialRatePerUnit": 650,
+      "laborRatePerFt": 120
+    },
+    {
+      "id": "metal_railing",
+      "name": "Metal (MS) Railing",
+      "category": "railing",
+      "appliesTo": ["balcony", "roof_edge"],
+      "measure": "length",
+      "unitLabel": "ft",
+      "wastagePct": 5,
+      "materialRatePerUnit": 380,
+      "laborRatePerFt": 90
+    }
+  ]
+}
