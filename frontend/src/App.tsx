@@ -86,8 +86,11 @@ export function App() {
 
   const activeVariant = variants.find((v) => v.id === activeVariantId) ?? variants[0];
 
+  const [demoMode, setDemoMode] = useState(false);
+
   useEffect(() => {
     api.getMaterials().then(setMaterials).catch((e) => setError(String(e)));
+    fetch("/api/mode").then((r) => (r.ok ? r.json() : { demo: false })).then((m) => setDemoMode(Boolean(m.demo))).catch(() => {});
   }, []);
 
   function refreshProjects() {
@@ -389,6 +392,13 @@ export function App() {
         ))}
       </div>
 
+      {demoMode && (
+        <div className="panel warning">
+          <strong>Demo mode.</strong> No Google Cloud key is set, so surface detection uses the sample
+          house layout and the redesign recolours surfaces instead of using AI. Costs and areas work as normal.
+        </div>
+      )}
+
       {error && <div className="panel error">{error}</div>}
 
       {step === "upload" && <UploadStep onUpload={handleUpload} />}
@@ -448,11 +458,18 @@ export function App() {
 // ── Step components ───────────────────────────────────────────────────────────
 
 function UploadStep({ onUpload }: { onUpload: (f: File) => void }) {
+  async function useSample() {
+    const res = await fetch("/sample-house.jpg");
+    const blob = await res.blob();
+    onUpload(new File([blob], "sample-house.jpg", { type: blob.type || "image/jpeg" }));
+  }
   return (
     <div className="panel">
       <h2>Upload house exterior</h2>
       <p className="muted">JPG or PNG. Use a clear, well-lit, front-facing photo for best results.</p>
       <input type="file" accept="image/*" onChange={(e) => { const f = e.target.files?.[0]; if (f) onUpload(f); }} />
+      <p className="muted" style={{ margin: "12px 0 6px" }}>No photo handy?</p>
+      <button className="secondary" onClick={useSample}>Try the sample house</button>
     </div>
   );
 }

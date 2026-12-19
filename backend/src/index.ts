@@ -13,6 +13,7 @@ import { createProjectRouter } from "./interfaces/http/projectRouter.js";
 
 (async () => {
   const {
+    demo,
     catalog,
     estimateUseCase,
     redesignUseCase,
@@ -26,6 +27,7 @@ import { createProjectRouter } from "./interfaces/http/projectRouter.js";
   app.use(express.json({ limit: "32mb" })); // base64 images are large
 
   app.get("/health", (_req, res) => res.json({ status: "ok" }));
+  app.get("/api/mode", (_req, res) => res.json({ demo }));
   app.use("/api", createEstimateRouter(estimateUseCase, catalog));
   app.use("/api", createRedesignRouter(redesignUseCase));
   app.use("/api", createDetectRouter(detectUseCase));
