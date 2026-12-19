@@ -106,7 +106,7 @@ export function RegionEditor({ image, regions, selectedId, onSelect, onChange }:
         onMouseDown={onStageMouseDown}
         onMouseMove={onStageMouseMove}
         onMouseUp={onStageMouseUp}
-        style={{ border: "1px solid #e2e5ea", borderRadius: 8, display: "block" }}
+        style={{ border: "1px solid rgba(255, 255, 255, 0.12)", borderRadius: 8, display: "block" }}
       >
       <Layer>
         <KImage image={image} width={w} height={h} />
